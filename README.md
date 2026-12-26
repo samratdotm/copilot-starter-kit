@@ -1,17 +1,16 @@
 # Copilot starter kit (VS Code, Copilot harness, manual approvals)
 
-Files in `.github/` mirror the paths Copilot reads from a repo. To use them
-**without committing anything** to a work repo, copy them to your user scope:
+Recommended split (what worked in practice):
 
-| Repo path                         | User-scope path (same content)          |
-|-----------------------------------|-----------------------------------------|
-| .github/copilot-instructions.md   | ~/.copilot/copilot-instructions.md      |
-| .github/instructions/*.instructions.md | ~/.copilot/instructions/              |
-| .github/agents/*.agent.md         | ~/.copilot/agents/                      |
-| .github/skills/<name>/SKILL.md    | ~/.copilot/skills/<name>/SKILL.md       |
+| Asset                                  | Scope | Mac path                         | Windows path                                  |
+|----------------------------------------|-------|----------------------------------|-----------------------------------------------|
+| copilot-instructions.md, instructions/ | per repo | `<repo>/.github/`             | `<repo>\.github\`                            |
+| agents/*.agent.md                      | user  | `~/.copilot/agents/`             | `%USERPROFILE%\.copilot\agents\`             |
+| skills/<name>/SKILL.md                 | user  | `~/.copilot/skills/<name>/`      | `%USERPROFILE%\.copilot\skills\<name>\`     |
 
-Start user-scope. Once the team likes the agents, move them into the repo's
-`.github/` folder so everyone gets them (repo beats org beats enterprise).
+Agents and skills are generic, so user scope makes them appear in every repo.
+Instructions are repo-specific, so each repo gets its own filled-in copy.
+Workspace-scoped agents are only visible in chats for that one repo.
 
 Fill every `<PLACEHOLDER>` before use. Do not put customer data, credentials,
 or internal hostnames in these files.
